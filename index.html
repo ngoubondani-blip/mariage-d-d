@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fbf8f1">
+    <meta
+      name="description"
+      content="Faire-part de mariage de Diane et Damien, le 20 février 2027 à Douala."
+    >
+    <title>Diane & Damien — Faire-part de mariage</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="invitation">
+      <div class="floral-artwork" aria-hidden="true">
+        <img class="floral-art floral-art--upper-left" src="assets/watercolor-bouquet.jpg" alt="">
+        <img class="floral-art floral-art--upper-right" src="assets/watercolor-bouquet.jpg" alt="">
+        <img class="floral-art floral-art--upper-edge" src="assets/watercolor-bouquet.jpg" alt="">
+        <img class="floral-art floral-art--side-right" src="assets/watercolor-bouquet.jpg" alt="">
+        <img class="floral-art floral-art--side-left" src="assets/watercolor-bouquet.jpg" alt="">
+        <img class="floral-art floral-art--lower" src="assets/hibiscus-branch.jpg" alt="">
+      </div>
+      <header class="hero">
+        <div class="wreath" aria-hidden="true">
+          <img class="wreath-art" src="assets/floral-wreath.jpg" alt="">
+          <span class="monogram">D<span>&amp;</span>D</span>
+        </div>
+        <p class="announcement">
+          Unis à leurs familles Diane et Damien ont l’honneur de vous convier
+          à leur mariage civil et religieux qui se tiendra le samedi 20 février
+          2027 dans la ville de Douala.
+        </p>
+        <h1>Diane <span>&amp;</span> Damien</h1>
+        <p class="tagline">Votre présence rendra cette<br> journée inoubliable</p>
+      </header>
+
+      <section class="schedule" aria-labelledby="day-heading">
+        <h2 id="day-heading" class="section-title">Programme du jour</h2>
+        <div class="events">
+          <article class="event">
+            <p class="event-name">Cérémonie civile</p>
+            <p class="event-place">Mairie de Douala 3ème (Logbaba)</p>
+            <p class="event-time"><span>Heure</span><i></i>09:00</p>
+          </article>
+          <article class="event">
+            <p class="event-name">Vin d’honneur</p>
+            <p class="event-place">Nyalla total Nkolmbong (base Chinoise)</p>
+            <p class="event-time"><span>Heure</span><i></i>12:00</p>
+          </article>
+          <article class="event">
+            <p class="event-name">Bénédiction nuptiale</p>
+            <p class="event-place">Paroisse Notre-Dame de Lourdes de Japoma</p>
+            <p class="event-time"><span>Heure</span><i></i>15:00</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="evening" aria-labelledby="evening-heading">
+        <h2 id="evening-heading" class="section-title">Programme du soir</h2>
+        <p class="event-place evening-place">
+          Réception — Salle des fêtes de Nyalla Nkolmbong (base Chinoise)
+        </p>
+        <div class="evening-events">
+          <div>
+            <h3>Appel des invités</h3>
+            <p>18:00</p>
+          </div>
+          <div>
+            <h3>Soirée dansante</h3>
+            <p>19:00</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="guest-note" aria-labelledby="guest-heading">
+        <h2 id="guest-heading" class="section-title">Chers invités</h2>
+        <p>
+          « Votre ponctualité sera le plus beau témoignage de votre
+          considération pour ce jour si spécial. »
+        </p>
+      </section>
+
+      <footer class="closing">
+        <p class="scripture-reference">Marc 10:9</p>
+        <blockquote>« Ce que Dieu a uni, que l’homme ne le sépare pas. »</blockquote>
+        <h2 class="section-title dress-title">Dress code</h2>
+        <div class="dress-colors" aria-label="Couleurs suggérées : rose poudré, ivoire et doré">
+          <span class="color-dot color-dot--rose"></span>
+          <span class="color-dot color-dot--ivory"></span>
+          <span class="color-dot color-dot--gold"></span>
+        </div>
+        <p class="date">20 février 2027 <span>•</span> Douala</p>
+      </footer>
+    </main>
+    <button
+      class="music-toggle"
+      id="music-toggle"
+      type="button"
+      aria-label="Lancer la musique"
+      aria-pressed="false"
+    >
+      <span aria-hidden="true">♫</span>
+    </button>
+    <span class="music-status" id="music-status" role="status" aria-live="polite"></span>
+    <audio
+      id="wedding-music"
+      loop
+      preload="none"
+      src="https://cdn.chungdoi.com/music/perfect-ed-sheeran.mp3"
+    ></audio>
+    <script>
+      const weddingAudio = document.getElementById("wedding-music");
+      const musicToggle = document.getElementById("music-toggle");
+      const musicStatus = document.getElementById("music-status");
+
+      function setMusicState(isPlaying) {
+        musicToggle.setAttribute("aria-pressed", String(isPlaying));
+        musicToggle.setAttribute(
+          "aria-label",
+          isPlaying ? "Mettre la musique en pause" : "Lancer la musique"
+        );
+        musicToggle.classList.toggle("is-playing", isPlaying);
+      }
+
+      musicToggle.addEventListener("click", async () => {
+        if (weddingAudio.paused) {
+          try {
+            await weddingAudio.play();
+          } catch (error) {
+            console.error("La lecture de la musique a échoué.", error);
+            musicStatus.textContent = "La musique n’a pas pu être lancée. Réessaie.";
+            setMusicState(false);
+          }
+          return;
+        }
+
+        weddingAudio.pause();
+      });
+
+      weddingAudio.addEventListener("play", () => {
+        setMusicState(true);
+        musicStatus.textContent = "Musique en cours";
+      });
+
+      weddingAudio.addEventListener("pause", () => {
+        setMusicState(false);
+        musicStatus.textContent = "Musique en pause";
+      });
+
+      weddingAudio.addEventListener("error", () => {
+        setMusicState(false);
+        musicStatus.textContent = "Le fichier musical est indisponible.";
+      });
+    </script>
+  </body>
+</html>
